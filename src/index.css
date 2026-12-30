@@ -85,7 +85,7 @@
 /* Modal */
 @layer components {
   .modal-backdrop {
-    @apply fixed inset-0 z-20 grid items-end justify-items-center bg-canvas/75 backdrop-blur-xl sm:place-items-center sm:p-6;
+    @apply fixed inset-0 z-20 grid items-end justify-items-center bg-canvas/75 backdrop-blur-sm sm:place-items-center sm:p-6;
   }
   .modal-window {
     @apply relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-hairline bg-surface shadow-2xl sm:max-w-4xl sm:rounded-3xl;

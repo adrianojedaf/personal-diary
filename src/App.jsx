@@ -17,10 +17,13 @@
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 
+import { EntryList } from "./components/EntryList";
+
 export default function App() {
   return (
     <main>
       <h1>Personal Diary</h1>
+      <EntryList />
     </main>
   )
 }

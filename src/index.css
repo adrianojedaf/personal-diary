@@ -19,4 +19,9 @@
   body {
     @apply min-h-dvh bg-canvas font-sans text-ink antialiased scheme-dark;
   }
+
+  a[href],
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }

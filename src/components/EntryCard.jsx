@@ -17,12 +17,12 @@ export function EntryCard({imgSrc, title}) {
 
   return (
     <>
-      <button type="button" class="entry-card group">
-        <img src={imgSrc} alt="" class="entry-card-image" />
+      <button type="button" className="entry-card group">
+        <img src={imgSrc} alt="" className="entry-card-image" />
 
-        <span class="entry-card-caption">
-          <span class="entry-card-title">{title}</span>
-          <time datetime="2026-12-28" class="entry-card-date">
+        <span className="entry-card-caption">
+          <span className="entry-card-title">{title}</span>
+          <time dateTime="2026-12-28" className="entry-card-date">
             <svg className="entry-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M8 3v4M16 3v4M4 10h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
             </svg>
@@ -30,7 +30,7 @@ export function EntryCard({imgSrc, title}) {
           </time>
         </span>
 
-        <span class="entry-card-border"></span>
+        <span className="entry-card-border"></span>
         </button>
     </>
   )

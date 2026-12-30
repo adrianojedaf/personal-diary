@@ -47,6 +47,35 @@
   }
 }
 
+/* Shared */
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus;
+  }
+  .icon-sm {
+    @apply size-4;
+  }
+  .icon-md {
+    @apply size-5;
+  }
+}
+
+/* Header */
+@layer components {
+  .header {
+    @apply mx-auto flex h-20 max-w-[86rem] items-center justify-between px-5 sm:h-24 sm:px-8;
+  }
+  .header-brand {
+    @apply flex items-center gap-3;
+  }
+  .header-logo {
+    @apply grid size-8 place-items-center rounded-[10px] bg-accent text-on-accent;
+  }
+  .header-title {
+    @apply text-lg font-semibold tracking-tight;
+  }
+}
+
 @layer base {
   body {
     @apply min-h-dvh bg-canvas font-sans text-ink antialiased scheme-dark;

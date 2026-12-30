@@ -52,6 +52,12 @@
   .btn-primary {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus;
   }
+  .btn-ghost {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold text-ink transition hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus;
+  }
+  .btn-close {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-raised text-ink transition hover:bg-hairline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus;
+  }
   .icon-sm {
     @apply size-4;
   }
@@ -73,6 +79,47 @@
   }
   .header-title {
     @apply text-lg font-semibold tracking-tight;
+  }
+}
+
+/* Modal */
+@layer components {
+  .modal-backdrop {
+    @apply fixed inset-0 z-20 grid items-end justify-items-center bg-canvas/75 backdrop-blur-xl sm:place-items-center sm:p-6;
+  }
+  .modal-window {
+    @apply relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-hairline bg-surface shadow-2xl sm:max-w-4xl sm:rounded-3xl;
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7;
+  }
+  .modal-title {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .modal-footer {
+    @apply flex items-center justify-end gap-2 border-t border-hairline px-5 py-4 sm:px-8;
+  }
+}
+
+/* EntryForm */
+@layer components {
+  .entry-form-fields {
+    @apply grid gap-5 px-5 pt-5 pb-7 sm:px-8 md:grid-cols-2 md:gap-8;
+  }
+  .entry-form-column {
+    @apply flex flex-col gap-5;
+  }
+  .entry-form-content {
+    @apply flex flex-col;
+  }
+  .field-label {
+    @apply block text-sm font-semibold;
+  }
+  .field-input {
+    @apply mt-2 h-12 w-full rounded-xl border border-field bg-canvas px-4 text-base placeholder:text-soft hover:border-soft focus-visible:outline-2 focus-visible:outline-focus aria-invalid:border-danger;
+  }
+  .field-textarea {
+    @apply mt-2 min-h-28 w-full flex-1 resize-none rounded-xl border border-field bg-canvas px-4 py-3 text-base placeholder:text-soft hover:border-soft focus-visible:outline-2 focus-visible:outline-focus aria-invalid:border-danger md:min-h-61;
   }
 }
 

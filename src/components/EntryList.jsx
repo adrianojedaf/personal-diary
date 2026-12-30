@@ -13,7 +13,7 @@ import { EntryCard } from "./EntryCard";
 export function EntryList() {
   return (
     <>
-      <div class="mx-auto grid max-w-[86rem] grid-cols-1 gap-3 px-5 pb-20 sm:grid-cols-2 sm:gap-5 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
+      <div class="entry-list">
         <EntryCard imgSrc='https://images.pexels.com/photos/1525041/pexels-photo-1525041.jpeg' title={'Lorem Ipsum dolor asimet'}/>
       </div>
     </>

@@ -17,15 +17,20 @@
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 
+import { useState } from 'react'
 import { EntryList } from "./components/EntryList";
 import { Header } from "./components/Header";
+import { EntryForm } from "./components/EntryForm";
 
 export default function App() {
+  const [formIsOpen, setFormIsOpen] = useState(false);
+
   return (
     <>
       <Header />
       <main>
         <EntryList />
+        <EntryForm formIsOpen />
       </main>
     </>
   )

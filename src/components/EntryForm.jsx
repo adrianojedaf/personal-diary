@@ -1,4 +1,9 @@
 export function EntryForm() {
+
+  function handleEntryForm(e) {
+    e.preventDefault()
+  }
+
   return (
     <div className="modal-backdrop">
       <div role="dialog" aria-modal="true" aria-labelledby="form-modal-title" className="modal-window">
@@ -38,7 +43,7 @@ export function EntryForm() {
 
           <div className="modal-footer">
             <button type="button" className="btn-ghost">Cancel</button>
-            <button type="submit" className="btn-primary">Save Entry</button>
+            <button type="submit" className="btn-primary" onClick={handleEntryForm}>Save Entry</button>
           </div>
         </form>
       </div>

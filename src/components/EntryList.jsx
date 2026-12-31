@@ -13,7 +13,7 @@ import { EntryCard } from "./EntryCard";
 export function EntryList() {
   return (
     <>
-      <div class="entry-list">
+      <div className="entry-list">
         <EntryCard imgSrc='https://images.pexels.com/photos/1525041/pexels-photo-1525041.jpeg' title={'Lorem Ipsum dolor asimet'}/>
       </div>
     </>

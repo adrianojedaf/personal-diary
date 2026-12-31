@@ -10,11 +10,13 @@
 
 import { EntryCard } from "./EntryCard";
 
-export function EntryList() {
+export function EntryList({entries}) {
   return (
     <>
       <div className="entry-list">
-        <EntryCard imgSrc='https://images.pexels.com/photos/1525041/pexels-photo-1525041.jpeg' title={'Lorem Ipsum dolor asimet'}/>
+        {entries.map(({ id, imageUrl, title, date }) => (
+          <EntryCard key={id} imgSrc={imageUrl} title={title} date={date} />
+        ))}
       </div>
     </>
   )

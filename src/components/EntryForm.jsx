@@ -45,7 +45,7 @@ export function EntryForm({formIsOpen, setFormIsOpen}) {
 
             <div className="entry-form-content">
               <label htmlFor="content" className="field-label">Content</label>
-              <textarea id="content" name="content" placeholder="What happened today?" className="field-textarea"></textarea>
+              <textarea id="content" name="content" placeholder="Write about your day..." className="field-textarea"></textarea>
             </div>
           </div>
 

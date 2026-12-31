@@ -7,3 +7,15 @@
 // The entries, rendered newest first. The sorting is a comparator over dates —
 // the agent can write that part with you. Turning the sorted data into cards on
 // the page is the part that is yours.
+
+import { EntryCard } from "./EntryCard";
+
+export function EntryList() {
+  return (
+    <>
+      <div class="entry-list">
+        <EntryCard imgSrc='https://images.pexels.com/photos/1525041/pexels-photo-1525041.jpeg' title={'Lorem Ipsum dolor asimet'}/>
+      </div>
+    </>
+  )
+}

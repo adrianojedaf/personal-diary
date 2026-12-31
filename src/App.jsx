@@ -18,12 +18,15 @@
 // rendered. A refresh should show the same diary, not an empty one.
 
 import { EntryList } from "./components/EntryList";
+import { Header } from "./components/Header";
 
 export default function App() {
   return (
-    <main>
-      <h1>Personal Diary</h1>
-      <EntryList />
-    </main>
+    <>
+      <Header />
+      <main>
+        <EntryList />
+      </main>
+    </>
   )
 }

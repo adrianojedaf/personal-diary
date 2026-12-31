@@ -18,8 +18,8 @@
 // rendered. A refresh should show the same diary, not an empty one.
 
 import { useState } from 'react'
-import { EntryList } from "./components/EntryList";
 import { Header } from "./components/Header";
+import { EntryList } from "./components/EntryList";
 import { EntryForm } from "./components/EntryForm";
 
 export default function App() {
@@ -27,10 +27,10 @@ export default function App() {
 
   return (
     <>
-      <Header />
+      <Header formIsOpen={formIsOpen} setFormIsOpen={setFormIsOpen} />
       <main>
         <EntryList />
-        <EntryForm formIsOpen />
+        <EntryForm formIsOpen={formIsOpen} setFormIsOpen={setFormIsOpen} />
       </main>
     </>
   )

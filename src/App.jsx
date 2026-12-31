@@ -24,13 +24,14 @@ import { EntryForm } from "./components/EntryForm";
 
 export default function App() {
   const [formIsOpen, setFormIsOpen] = useState(false);
+  const [entries, setEntries] = useState([]);
 
   return (
     <>
       <Header formIsOpen={formIsOpen} setFormIsOpen={setFormIsOpen} />
       <main>
-        <EntryList />
-        <EntryForm formIsOpen={formIsOpen} setFormIsOpen={setFormIsOpen} />
+        <EntryList entries={entries} />
+        <EntryForm formIsOpen={formIsOpen} setFormIsOpen={setFormIsOpen} setEntries={setEntries} />
       </main>
     </>
   )

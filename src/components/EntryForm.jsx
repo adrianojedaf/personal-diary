@@ -21,7 +21,8 @@ export function EntryForm({formIsOpen, setFormIsOpen, setEntries}) {
     e.preventDefault();
 
     if (fields.title.trim() !== '' && fields.date !== '' &&  fields.imageUrl.trim() !== '' &&  fields.content.trim() !== '') {
-      fieldsArr.unshift({ ...fields, id: crypto.randomUUID() });
+      fieldsArr.push({ ...fields, id: crypto.randomUUID() });
+      fieldsArr.sort((a, b) => new Date(b.date) - new Date(a.date));
       setEntries(fieldsArr);
       localStorage.setItem('entries', JSON.stringify(fieldsArr))
       setFormIsOpen(!formIsOpen);

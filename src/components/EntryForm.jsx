@@ -1,11 +1,32 @@
-export function EntryForm({formIsOpen, setFormIsOpen}) {
+import { useState } from 'react';
+
+
+export function EntryForm({formIsOpen, setFormIsOpen, setEntries}) {
+  const fieldsArr = JSON.parse(localStorage.getItem('entries')) ?? [];
+
+  const formFields = {
+    title: '',
+    date: '',
+    imageUrl: '',
+    content: ''
+  }
+
+  const [fields, setFields] = useState(formFields);
+
   let formContainerClass = formIsOpen
   ? 'modal-backdrop'
   : 'modal-backdrop hidden'
 
-  function handleSaveEntry(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    setFormIsOpen(!formIsOpen);
+
+    if (fields.title.trim() !== '' && fields.date !== '' &&  fields.imageUrl.trim() !== '' &&  fields.content.trim() !== '') {
+      fieldsArr.push({ ...fields, id: crypto.randomUUID() });
+      fieldsArr.sort((a, b) => new Date(b.date) - new Date(a.date));
+      setEntries(fieldsArr);
+      localStorage.setItem('entries', JSON.stringify(fieldsArr))
+      setFormIsOpen(!formIsOpen);
+    }
   }
 
   function handleCloseForm() {
@@ -24,33 +45,33 @@ export function EntryForm({formIsOpen, setFormIsOpen}) {
           </button>
         </div>
 
-        <form noValidate>
+        <form onSubmit={handleSubmit}>
           <div className="entry-form-fields">
             <div className="entry-form-column">
               <div>
                 <label htmlFor="title" className="field-label">Title</label>
-                <input id="title" name="title" type="text" placeholder="Give the day a title" className="field-input" />
+                <input value={fields.title} onChange={(e) => {setFields({...fields, [e.target.name]: e.target.value})}} id="title" name="title" type="text" placeholder="Give the day a title" className="field-input" />
               </div>
 
               <div>
                 <label htmlFor="date" className="field-label">Date</label>
-                <input id="date" name="date" type="date" className="field-input" />
+                <input value={fields.date} onChange={(e) => {setFields({...fields, [e.target.name]: e.target.value})}} id="date" name="date" type="date" className="field-input" />
               </div>
 
               <div>
-                <label htmlFor="image" className="field-label">Image URL</label>
-                <input id="image" name="image" type="url" placeholder="https://" className="field-input" />
+                <label htmlFor="imageUrl" className="field-label">Image URL</label>
+                <input value={fields.imageUrl} onChange={(e) => {setFields({...fields, [e.target.name]: e.target.value})}} id="imageUrl" name="imageUrl" type="url" placeholder="https://" className="field-input" />
               </div>
             </div>
 
             <div className="entry-form-content">
               <label htmlFor="content" className="field-label">Content</label>
-              <textarea id="content" name="content" placeholder="Write about your day..." className="field-textarea"></textarea>
+              <textarea value={fields.content} onChange={(e) => {setFields({...fields, [e.target.name]: e.target.value})}} id="content" name="content" placeholder="Write about your day..." className="field-textarea"></textarea>
             </div>
           </div>
 
           <div className="modal-footer">
-            <button type="submit" className="btn-primary" onClick={handleSaveEntry}>Save Entry</button>
+            <button type="submit" className="btn-primary">Save Entry</button>
           </div>
         </form>
       </div>

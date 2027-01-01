@@ -15,15 +15,44 @@
   --color-danger: #ff9db0;
 }
 
-/* EntryCard */
+/* EntryCard: a book page whose bottom-right corner folds over */
+@property --fold {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer components {
   .entry-card {
-    @apply relative aspect-video overflow-hidden rounded-2xl bg-raised text-left focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus sm:aspect-3/4 sm:rounded-3xl;
+    --fold: 1.5rem;
+    --page-cut: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+    @apply relative aspect-video origin-left overflow-hidden rounded-l-xs rounded-r-md bg-raised text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-focus sm:aspect-3/4;
+    /* Edges of the sheets underneath, then the shadow of the book */
+    box-shadow:
+      1px 1px 0 var(--color-canvas),
+      2px 2px 0 var(--color-raised),
+      3px 3px 0 var(--color-canvas),
+      4px 4px 0 var(--color-surface),
+      0 4px 8px rgb(0 0 0 / 0.25),
+      0 20px 36px -12px rgb(0 0 0 / 0.55);
+    transition: --fold 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card:hover,
+  .entry-card:focus-visible {
+    --fold: 2.75rem;
+    transform: perspective(900px) rotateY(-2.5deg);
+  }
+  /* Shading next to the spine */
+  .entry-card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r from-black/40 via-black/10 to-transparent;
   }
   .entry-card-image {
-    @apply absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none;
+    clip-path: var(--page-cut);
+    @apply absolute inset-0 size-full object-cover;
   }
   .entry-card-caption {
+    clip-path: var(--page-cut);
     @apply absolute inset-x-0 bottom-0 bg-linear-to-t from-canvas/95 via-canvas/80 to-transparent px-4 pt-16 pb-4 sm:px-5 sm:pt-24 sm:pb-5;
   }
   .entry-card-title {
@@ -35,8 +64,25 @@
   .entry-card-icon {
     @apply size-3.5 shrink-0 sm:size-4;
   }
+  /* The folded corner: the back of the page, seen as a triangle */
   .entry-card-border {
-    @apply absolute inset-0 rounded-[inherit] inset-ring inset-ring-white/20 transition group-hover:inset-ring-2 group-hover:inset-ring-accent;
+    width: var(--fold);
+    height: var(--fold);
+    /* Translucent, so the fold takes its colour from the card; then the dark sheet below */
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.24) 42%, rgb(255 255 255 / 0.16) 50%, var(--color-canvas) 50.5%, var(--color-surface) 85%);
+    backdrop-filter: blur(6px);
+    filter: drop-shadow(-1px -1px 3px rgb(0 0 0 / 0.35));
+    @apply pointer-events-none absolute right-0 bottom-0 rounded-tl-md;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry-card {
+      transition: none;
+    }
+    .entry-card:hover,
+    .entry-card:focus-visible {
+      transform: none;
+    }
   }
 }
 

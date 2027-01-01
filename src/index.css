@@ -69,7 +69,8 @@
 /* Header */
 @layer components {
   .header {
-    @apply mx-auto flex h-20 max-w-[86rem] items-center justify-between px-5 sm:h-24 sm:px-8;
+    /* Full-width bar; the padding keeps its content aligned with the 86rem entry list */
+    @apply sticky top-0 z-10 flex h-20 items-center justify-between bg-canvas/60 px-[max(1.25rem,calc((100%-86rem)/2+1.25rem))] backdrop-blur-lg sm:h-24 sm:px-[max(2rem,calc((100%-86rem)/2+2rem))];
   }
   .header-brand {
     @apply flex items-center gap-3;

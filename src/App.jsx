@@ -27,8 +27,8 @@ export default function App() {
   const [entries, setEntries] = useState([]);
 
   useEffect(() => {
-    const savedEntries = localStorage.getItem('entries')?? [];
-    setEntries(JSON.parse(savedEntries));
+    const savedEntries = localStorage.getItem('entries');
+    if (savedEntries) setEntries(JSON.parse(savedEntries));
   }, [])
 
   return (

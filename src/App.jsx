@@ -17,7 +17,7 @@
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Header } from "./components/Header";
 import { EntryList } from "./components/EntryList";
 import { EntryForm } from "./components/EntryForm";
@@ -25,6 +25,11 @@ import { EntryForm } from "./components/EntryForm";
 export default function App() {
   const [formIsOpen, setFormIsOpen] = useState(false);
   const [entries, setEntries] = useState([]);
+
+  useEffect(() => {
+    const savedEntries = localStorage.getItem('entries')?? [];
+    setEntries(JSON.parse(savedEntries));
+  }, [])
 
   return (
     <>
